@@ -1,0 +1,9 @@
+**Deteksi Anomali Degradasi Baterai Ni-Cd 110 V Akibat Memory Effect Menggunakan Algoritma Isolation Forest**
+
+Keandalan sistem catu daya arus searah (DC) sebagai proteksi dan kendali di Gardu Induk Tegangan Ekstra Tinggi (GITET) sangat bergantung pada performa baterai cadangan. Baterai Nickel-Cadmium (Ni-Cd) 110 V yang umum digunakan rentan mengalami degradasi kapasitas tersembunyi akibat fenomena memory effect. Evaluasi hasil Battery Capacity Test (BCT) secara konvensional seringkali membutuhkan analisis manual yang panjang dan kurang sensitif terhadap deviasi tegangan transien. Penelitian ini mengusulkan sistem deteksi anomali data-driven berbasis time-series menggunakan algoritma unsupervised machine learning, yaitu Isolation Forest (iForest).
+
+Pemodelan melibatkan ekstraksi fitur multidimensional, termasuk turunan matematis laju jatuh tegangan ($dV/dt$). Untuk mencapai performa operasional yang aman bagi industri, model dioptimasi menggunakan Grid Search Hyperparameter Tuning dengan batasan ketat (Specificity $\ge 0.70$).
+
+Hasil pengujian menunjukkan kombinasi parameter optimal (n_estimators = 300, max_samples = 0.6, contamination = 0.15) menghasilkan arsitektur model yang sangat konservatif. Evaluasi pada fase kritis deep discharge ($V \le 100 \text{ V}$) mencatatkan tingkat Specificity sebesar 95% dan Sensitivity sebesar 17%. Tingginya angka Specificity membuktikan ketangguhan model dalam meredam false alarm akibat fluktuasi noise wajar, sementara model tetap berhasil mengisolasi anomali struktural secara akurat saat baterai mendekati titik cut-off. Penelitian ini menyimpulkan bahwa Isolation Forest dapat diimplementasikan sebagai landasan predictive maintenance yang andal untuk mencegah kegagalan aset kritikal PLN tanpa membebani teknisi dengan alarm palsu.
+
+Kata Kunci: Battery Capacity Test, Deteksi Anomali, Hyperparameter Tuning, Isolation Forest, Memory Effect
